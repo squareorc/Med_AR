@@ -16,16 +16,16 @@ export default function Header() {
         <div className="flex items-center space-x-4">
           <nav className="hidden md:flex items-center space-x-6 mr-4">
             <Link href="/">
-              <a className={`flex items-center space-x-1 ${location === "/" ? "text-primary font-medium" : "text-muted-foreground hover:text-foreground"}`}>
+              <div className={`flex items-center space-x-1 cursor-pointer ${location === "/" ? "text-primary font-medium" : "text-muted-foreground hover:text-foreground"}`}>
                 <HomeIcon className="h-4 w-4" />
                 <span>Home</span>
-              </a>
+              </div>
             </Link>
             <Link href="/tutorials">
-              <a className={`flex items-center space-x-1 ${location === "/tutorials" ? "text-primary font-medium" : "text-muted-foreground hover:text-foreground"}`}>
+              <div className={`flex items-center space-x-1 cursor-pointer ${location === "/tutorials" ? "text-primary font-medium" : "text-muted-foreground hover:text-foreground"}`}>
                 <Book className="h-4 w-4" />
                 <span>Tutorials</span>
-              </a>
+              </div>
             </Link>
           </nav>
           <button 
@@ -45,16 +45,16 @@ export default function Header() {
       {/* Mobile navigation */}
       <div className="md:hidden flex items-center justify-center space-x-8 mt-4">
         <Link href="/">
-          <a className={`flex flex-col items-center ${location === "/" ? "text-primary" : "text-muted-foreground"}`}>
+          <div className={`flex flex-col items-center cursor-pointer ${location === "/" ? "text-primary" : "text-muted-foreground"}`}>
             <HomeIcon className="h-5 w-5 mb-1" />
             <span className="text-xs">Home</span>
-          </a>
+          </div>
         </Link>
         <Link href="/tutorials">
-          <a className={`flex flex-col items-center ${location === "/tutorials" ? "text-primary" : "text-muted-foreground"}`}>
+          <div className={`flex flex-col items-center cursor-pointer ${location === "/tutorials" ? "text-primary" : "text-muted-foreground"}`}>
             <Book className="h-5 w-5 mb-1" />
             <span className="text-xs">Tutorials</span>
-          </a>
+          </div>
         </Link>
       </div>
       

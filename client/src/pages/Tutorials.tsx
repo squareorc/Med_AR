@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import CPRTutorial from "@/components/tutorials/CPRTutorial";
-import BurnWoundTutorial from "@/components/tutorials/BurnWoundTutorial";
-import MeditationGuide from "@/components/tutorials/MeditationGuide";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+
+// Direct imports to avoid path issues
+import CPRTutorial from "../components/tutorials/CPRTutorial";
+import BurnWoundTutorial from "../components/tutorials/BurnWoundTutorial";
+import MeditationGuide from "../components/tutorials/MeditationGuide";
 
 export default function Tutorials() {
   const [activeTab, setActiveTab] = useState("cpr");
