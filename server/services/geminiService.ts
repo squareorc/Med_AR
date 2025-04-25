@@ -1,7 +1,10 @@
 import { GoogleGenerativeAI } from '@google/generative-ai';
 
 // Initialize with API key from environment variables
-const API_KEY = process.env.GEMINI_API_KEY || 'AIzaSyBXiY6kqnacDmHSC3wUeBvPJVW6gOhD-Vo';
+const API_KEY = process.env.GEMINI_API_KEY;
+if (!API_KEY) {
+  throw new Error('GEMINI_API_KEY environment variable is not set');
+}
 const genAI = new GoogleGenerativeAI(API_KEY);
 
 /**
