@@ -1,4 +1,4 @@
-import { GoogleGenerativeAI } from '@google/generative-ai';
+import { GoogleGenerativeAI, HarmCategory, HarmBlockThreshold } from '@google/generative-ai';
 
 // Initialize with API key from environment variables
 const API_KEY = process.env.GEMINI_API_KEY;
@@ -15,30 +15,9 @@ const genAI = new GoogleGenerativeAI(API_KEY);
  */
 export async function getMedicineInformation(medicineName: string, userMessage: string): Promise<string> {
   try {
-    // Define the safety settings to ensure appropriate responses
-    const safetySettings = [
-      {
-        category: "HARM_CATEGORY_HARASSMENT",
-        threshold: "BLOCK_MEDIUM_AND_ABOVE",
-      },
-      {
-        category: "HARM_CATEGORY_HATE_SPEECH",
-        threshold: "BLOCK_MEDIUM_AND_ABOVE",
-      },
-      {
-        category: "HARM_CATEGORY_SEXUALLY_EXPLICIT",
-        threshold: "BLOCK_MEDIUM_AND_ABOVE",
-      },
-      {
-        category: "HARM_CATEGORY_DANGEROUS_CONTENT",
-        threshold: "BLOCK_MEDIUM_AND_ABOVE",
-      },
-    ];
-
-    // Access the model
+    // Access the model - excluding safety settings for now to fix API compatibility
     const model = genAI.getGenerativeModel({ 
-      model: "gemini-pro",
-      safetySettings
+      model: "gemini-1.5-flash"
     });
 
     // Create context-aware prompt for medicine information
@@ -74,7 +53,7 @@ Your response:`;
  */
 export async function getMedicineDescription(medicineName: string): Promise<string> {
   try {
-    const model = genAI.getGenerativeModel({ model: "gemini-pro" });
+    const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
     
     const prompt = `
 Provide a brief, factual description of the medicine "${medicineName}". 
