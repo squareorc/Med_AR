@@ -21,7 +21,9 @@ MedAR is a comprehensive web application that provides users with personalized m
 - **Burn Wound Treatment**: Comprehensive guide for treating burns of varying severity
 - **Defibrillator Usage**: Detailed AED operation instructions with video guidance
 - **Guided Meditation**: Interactive breathing exercise with visual timer for anxiety relief
-- **AR Experience (Beta)**: Augmented reality visualization for enhanced medical learning
+- **AR Experience (Beta)**: Interactive augmented reality visualizations including:
+  - Basic Bandage Tutorial: Learn proper bandaging techniques in AR
+  - Basic Anatomy for Kids: Explore human body systems in 3D space
 
 ## Technology Stack
 
