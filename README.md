@@ -21,6 +21,7 @@ MedAR is a comprehensive web application that provides users with personalized m
 - **Burn Wound Treatment**: Comprehensive guide for treating burns of varying severity
 - **Defibrillator Usage**: Detailed AED operation instructions with video guidance
 - **Guided Meditation**: Interactive breathing exercise with visual timer for anxiety relief
+- **AR Experience (Beta)**: Augmented reality visualization for enhanced medical learning
 
 ## Technology Stack
 
@@ -94,9 +95,10 @@ MedAR is a comprehensive web application that provides users with personalized m
 ### Medical Tutorials
 
 1. Navigate to the Tutorials page
-2. Select the desired tutorial (CPR, Burn Treatment, Defibrillator, or Meditation)
+2. Select the desired tutorial (CPR, Burn Treatment, Defibrillator, Meditation, or AR)
 3. Follow the step-by-step instructions and watch the demonstration videos
 4. For the meditation guide, use the interactive timer for guided breathing exercises
+5. For the AR (beta) experience, allow camera access when prompted and follow on-screen instructions
 
 ## API Endpoints
 

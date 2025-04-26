@@ -7,6 +7,7 @@ import CPRTutorial from "../components/tutorials/CPRTutorial";
 import BurnWoundTutorial from "../components/tutorials/BurnWoundTutorial";
 import MeditationGuide from "../components/tutorials/MeditationGuide";
 import DefibrillatorTutorial from "../components/tutorials/DefibrillatorTutorial";
+import ARTutorial from "../components/tutorials/ARTutorial";
 
 export default function Tutorials() {
   const [activeTab, setActiveTab] = useState("cpr");
@@ -29,11 +30,12 @@ export default function Tutorials() {
         </CardHeader>
         <CardContent className="pt-6">
           <Tabs defaultValue="cpr" value={activeTab} onValueChange={setActiveTab} className="w-full">
-            <TabsList className="grid grid-cols-4 mb-8">
+            <TabsList className="grid grid-cols-5 mb-8">
               <TabsTrigger value="cpr">CPR</TabsTrigger>
               <TabsTrigger value="defibrillator">Defibrillator</TabsTrigger>
               <TabsTrigger value="burn">Burn Treatment</TabsTrigger>
               <TabsTrigger value="meditation">Guided Meditation</TabsTrigger>
+              <TabsTrigger value="ar" className="bg-gradient-to-r from-blue-500 to-purple-500 text-white">AR (Beta)</TabsTrigger>
             </TabsList>
             
             <TabsContent value="cpr" className="mt-4">
@@ -50,6 +52,10 @@ export default function Tutorials() {
             
             <TabsContent value="meditation" className="mt-4">
               <MeditationGuide />
+            </TabsContent>
+            
+            <TabsContent value="ar" className="mt-4">
+              <ARTutorial />
             </TabsContent>
           </Tabs>
         </CardContent>
