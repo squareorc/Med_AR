@@ -26,7 +26,7 @@ export default function DefibrillatorTutorial() {
               <p className="text-red-800 dark:text-red-300 font-medium">Important Safety Information</p>
             </div>
             <p className="text-sm text-red-700 dark:text-red-400 ml-2">
-              Using a defibrillator (AED) can save lives during cardiac arrest. Always call emergency services (911) first before using an AED.
+              Using a defibrillator (AED) can save lives during cardiac arrest. Always call emergency services first before using an AED.
             </p>
           </div>
           
@@ -38,7 +38,7 @@ export default function DefibrillatorTutorial() {
               <div>
                 <h4 className="font-semibold text-lg">Step 1: Check Responsiveness and Call for Help</h4>
                 <p className="text-muted-foreground">
-                  If someone collapses, tap their shoulder and ask if they're OK. If there's no response, call 911 immediately and send someone to get an AED if available.
+                  If someone collapses, tap their shoulder and ask if they're OK. If there's no response, call emergency services immediately and send someone to get an AED if available.
                 </p>
               </div>
             </div>
@@ -141,7 +141,7 @@ export default function DefibrillatorTutorial() {
           <div className="mt-6 bg-red-50 dark:bg-red-950/30 p-4 rounded-lg border border-red-200 dark:border-red-800">
             <p className="text-red-800 dark:text-red-200 font-medium">Important Note</p>
             <p className="text-sm mt-1 text-red-700 dark:text-red-300">
-              This tutorial is for educational purposes only. For proper training, please take a certified CPR/AED course from organizations like the American Heart Association or Red Cross. In an emergency, always call 911 first.
+              This tutorial is for educational purposes only. For proper training, please take a certified CPR/AED course from organizations like the American Heart Association or Red Cross. In an emergency, always call emergency services first.
             </p>
           </div>
         </CardContent>

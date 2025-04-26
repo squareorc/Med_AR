@@ -25,7 +25,7 @@ export default function CPRTutorial() {
               <div>
                 <h4 className="font-semibold text-lg">Check Responsiveness</h4>
                 <p className="text-muted-foreground">
-                  Tap the person's shoulder and shout, "Are you OK?" If no response, call 911 or ask someone else to do so.
+                  Tap the person's shoulder and shout, "Are you OK?" If no response, call emergency services or ask someone else to do so.
                 </p>
               </div>
             </div>
@@ -118,7 +118,7 @@ export default function CPRTutorial() {
           <div className="mt-6 bg-amber-50 dark:bg-amber-950/30 p-4 rounded-lg border border-amber-200 dark:border-amber-800">
             <p className="text-amber-800 dark:text-amber-200 font-medium">Important Note</p>
             <p className="text-sm mt-1 text-amber-700 dark:text-amber-300">
-              This tutorial is for educational purposes only. Please seek professional CPR certification through recognized organizations like the American Heart Association or Red Cross. In an emergency, call 911 immediately.
+              This tutorial is for educational purposes only. Please seek professional CPR certification through recognized organizations like the American Heart Association or Red Cross. In an emergency, call emergency services immediately.
             </p>
           </div>
         </CardContent>

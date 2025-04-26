@@ -11,7 +11,7 @@ export default function Header() {
       <div className="flex items-center justify-between">
         <div className="flex items-center space-x-2">
           <Pill className="h-6 w-6 text-primary" />
-          <h1 className="text-2xl font-medium text-foreground">MediScan AI Assistant</h1>
+          <h1 className="text-2xl font-medium text-foreground">MedAR</h1>
         </div>
         <div className="flex items-center space-x-4">
           <nav className="hidden md:flex items-center space-x-6 mr-4">
