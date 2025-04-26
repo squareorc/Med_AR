@@ -5,16 +5,14 @@ export default function DefibrillatorTutorial() {
   return (
     <div className="space-y-6">
       <div className="aspect-video w-full">
-        <iframe
+        <video 
           className="w-full h-full rounded-lg shadow-md"
-          src="https://www.youtube.com/embed/UFvL7wTFzl0"
-          title="How to Use a Defibrillator"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowFullScreen
-        ></iframe>
-        <p className="text-xs text-muted-foreground mt-1 text-center">
-          Note: This is a placeholder video. Replace with your uploaded defibrillator tutorial video.
-        </p>
+          controls
+          preload="metadata"
+        >
+          <source src="/def_tut.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
       </div>
 
       <Card>
