@@ -77,7 +77,7 @@ export default function ChatInterface({
       <CardHeader className="bg-primary text-primary-foreground px-4 py-3">
         <div className="flex items-center space-x-2">
           <Bot className="h-5 w-5" />
-          <h2 className="text-lg font-medium">MediScan AI Assistant</h2>
+          <h2 className="text-lg font-medium">MedAR</h2>
         </div>
       </CardHeader>
       

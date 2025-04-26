@@ -5,7 +5,7 @@ export default function Footer() {
         This is an AI-powered tool. Information provided should not replace professional medical advice.
       </p>
       <p className="mt-1">
-        © {new Date().getFullYear()} MediScan AI Assistant. All rights reserved.
+        © {new Date().getFullYear()} MedAR. All rights reserved.
       </p>
     </footer>
   );
