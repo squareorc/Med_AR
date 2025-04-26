@@ -1,7 +1,5 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { CheckCircle2, AlertTriangle } from "lucide-react";
-// Import the video directly
-import defTutVideo from "../../assets/videos/def_tut.mp4";
 
 export default function DefibrillatorTutorial() {
   return (
@@ -12,8 +10,8 @@ export default function DefibrillatorTutorial() {
           controls
           autoPlay={false}
           muted={false}
-          src={defTutVideo}
         >
+          <source src="/def_tut.mp4" type="video/mp4" />
           Your browser does not support the video tag.
         </video>
       </div>
