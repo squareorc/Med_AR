@@ -1,10 +1,8 @@
 import { 
-  users, type User, type InsertUser, 
-  conversations, type Conversation, type InsertConversation, 
-  messages, type Message, type InsertMessage 
+  type User, type InsertUser, 
+  type Conversation, type InsertConversation, 
+  type Message, type InsertMessage 
 } from "@shared/schema";
-import { db } from "./db";
-import { eq, asc } from "drizzle-orm";
 
 export interface IStorage {
   // User methods
@@ -22,57 +20,67 @@ export interface IStorage {
   getMessagesByConversationId(conversationId: number): Promise<Message[]>;
 }
 
-export class DatabaseStorage implements IStorage {
+// In-memory storage implementation
+export class MemStorage implements IStorage {
+  private users: User[] = [];
+  private conversations: Conversation[] = [];
+  private messages: Message[] = [];
+  private userId = 1;
+  private conversationId = 1;
+  private messageId = 1;
+
   async getUser(id: number): Promise<User | undefined> {
-    const [user] = await db.select().from(users).where(eq(users.id, id));
-    return user || undefined;
+    return this.users.find(user => user.id === id);
   }
 
   async getUserByUsername(username: string): Promise<User | undefined> {
-    const [user] = await db.select().from(users).where(eq(users.username, username));
-    return user || undefined;
+    return this.users.find(user => user.username === username);
   }
 
   async createUser(insertUser: InsertUser): Promise<User> {
-    const [user] = await db
-      .insert(users)
-      .values(insertUser)
-      .returning();
-    return user;
+    const newUser: User = {
+      id: this.userId++,
+      ...insertUser,
+      createdAt: new Date()
+    };
+    this.users.push(newUser);
+    return newUser;
   }
 
   async createConversation(insertConversation: InsertConversation): Promise<Conversation> {
-    const [conversation] = await db
-      .insert(conversations)
-      .values(insertConversation)
-      .returning();
-    return conversation;
+    const newConversation: Conversation = {
+      id: this.conversationId++,
+      ...insertConversation,
+      createdAt: new Date()
+    };
+    this.conversations.push(newConversation);
+    return newConversation;
   }
 
   async getConversation(id: number): Promise<Conversation | undefined> {
-    const [conversation] = await db.select().from(conversations).where(eq(conversations.id, id));
-    return conversation || undefined;
+    return this.conversations.find(conversation => conversation.id === id);
   }
 
   async getAllConversations(): Promise<Conversation[]> {
-    return await db.select().from(conversations);
+    return [...this.conversations];
   }
 
   async createMessage(insertMessage: InsertMessage): Promise<Message> {
-    const [message] = await db
-      .insert(messages)
-      .values(insertMessage)
-      .returning();
-    return message;
+    const newMessage: Message = {
+      id: this.messageId++,
+      ...insertMessage,
+      timestamp: new Date()
+    };
+    this.messages.push(newMessage);
+    return newMessage;
   }
 
   async getMessagesByConversationId(conversationId: number): Promise<Message[]> {
-    return await db
-      .select()
-      .from(messages)
-      .where(eq(messages.conversationId, conversationId))
-      .orderBy(asc(messages.timestamp));
+    return this.messages
+      .filter(message => message.conversationId === conversationId)
+      .sort((a, b) => a.timestamp.getTime() - b.timestamp.getTime());
   }
 }
 
-export const storage = new DatabaseStorage();
+// Export an instance of the in-memory storage
+export const storage = new MemStorage();
